@@ -1,0 +1,305 @@
+{
+  "generated_at": "2026-12-26T07:46:49+00:00",
+  "model": "openai/gpt-oss-120b",
+  "total_estimated_cost_usd": 0.010826,
+  "results": [
+    {
+      "domain": "postman.com",
+      "status": "success",
+      "company_name": "Postman",
+      "company_overview": "Postman is a collaboration platform for API development. It simplifies each step of the API lifecycle and streamlines collaboration so users can create better APIs faster.",
+      "target_audience": "Developers, engineering teams, and enterprises that build, test, manage, and distribute APIs.",
+      "contact_points": [
+        {
+          "email": "info@postman.com",
+          "purpose": "general",
+          "source_url": "https://www.postman.com/company/about-postman/"
+        },
+        {
+          "email": "info-jp@postman.com",
+          "purpose": "general",
+          "source_url": "https://www.postman.com/company/about-postman/"
+        }
+      ],
+      "key_leadership": [
+        {
+          "name": "Abhinav Asthana",
+          "role": "CEO/Co-Founder",
+          "linkedin_url": "https://www.linkedin.com/in/abhinavasthana",
+          "source": "website",
+          "linkedin_source": "website"
+        },
+        {
+          "name": "Ankit Sobti",
+          "role": "CTO/Co-Founder",
+          "linkedin_url": "https://www.linkedin.com/in/ankit-sobti",
+          "source": "website",
+          "linkedin_source": "website"
+        },
+        {
+          "name": "Abhijit Kane",
+          "role": "Product Architect/Co-Founder",
+          "linkedin_url": "https://www.linkedin.com/in/abhijitkane",
+          "source": "website",
+          "linkedin_source": "website"
+        }
+      ],
+      "data_confidence_score": 1.0,
+      "confidence_breakdown": {
+        "overview": 0.25,
+        "target_audience": 0.15,
+        "contacts": 0.2,
+        "leadership": 0.25,
+        "linkedin": 0.15
+      },
+      "pages": [
+        {
+          "url": "https://www.postman.com/",
+          "title": "API engineering for your agents",
+          "tokens": 1219,
+          "error": null,
+          "detail": null
+        },
+        {
+          "url": "https://www.postman.com/company/about-postman/",
+          "title": "About Postman",
+          "tokens": 1169,
+          "error": null,
+          "detail": null
+        },
+        {
+          "url": "https://www.postman.com/company/contact-us/",
+          "title": "Contact Us | Postman",
+          "tokens": 322,
+          "error": null,
+          "detail": null
+        },
+        {
+          "url": "https://www.postman.com/pricing/",
+          "title": "Plans & Pricing | Postman API Platform",
+          "tokens": 8648,
+          "error": null,
+          "detail": null
+        },
+        {
+          "url": "https://www.postman.com/company/press-media/",
+          "title": "Press and Media | Postman",
+          "tokens": 3232,
+          "error": null,
+          "detail": null
+        }
+      ],
+      "warnings": [],
+      "usage": {
+        "llm_requests": 5,
+        "input_tokens": 11261,
+        "output_tokens": 944,
+        "estimated_cost_usd": 0.004388,
+        "search_requests": 0
+      },
+      "duration_seconds": 154.1
+    },
+    {
+      "domain": "supabase.com",
+      "status": "success",
+      "company_name": "Supabase",
+      "company_overview": "Supabase provides a Postgres-based backend platform with authentication, instant APIs, realtime, edge functions, storage, and vector embeddings. It enables developers to build production-grade applications quickly and scale them to millions of users.",
+      "target_audience": "Developers and companies building applications, from startups to large enterprises.",
+      "contact_points": [
+        {
+          "email": "legal@supabase.com",
+          "purpose": "legal",
+          "source_url": "https://supabase.com/contact-us"
+        },
+        {
+          "email": "privacy@supabase.com",
+          "purpose": "privacy",
+          "source_url": "https://supabase.com/contact-us"
+        },
+        {
+          "email": "abuse@supabase.com",
+          "purpose": "security",
+          "source_url": "https://supabase.com/contact-us"
+        },
+        {
+          "email": "security@supabase.com",
+          "purpose": "security",
+          "source_url": "https://supabase.com/contact-us"
+        },
+        {
+          "email": "help-events@supabase.com",
+          "purpose": "other",
+          "source_url": "https://supabase.com/contact-us"
+        }
+      ],
+      "key_leadership": [
+        {
+          "name": "Paul Copplestone",
+          "role": "CEO",
+          "linkedin_url": "https://www.linkedin.com/in/paulcopplestone",
+          "source": "search",
+          "linkedin_source": "search"
+        },
+        {
+          "name": "Ant Wilson",
+          "role": "CTO",
+          "linkedin_url": "https://www.linkedin.com/in/ant-wilson-46179937",
+          "source": "search",
+          "linkedin_source": "search"
+        }
+      ],
+      "data_confidence_score": 0.82,
+      "confidence_breakdown": {
+        "overview": 0.25,
+        "target_audience": 0.15,
+        "contacts": 0.1,
+        "leadership": 0.2,
+        "linkedin": 0.12
+      },
+      "pages": [
+        {
+          "url": "https://supabase.com/",
+          "title": "Supabase | The Postgres Development Platform",
+          "tokens": 2055,
+          "error": null,
+          "detail": null
+        },
+        {
+          "url": "https://supabase.com/company",
+          "title": "One of the world's fastest-growing open source communities | Supabase",
+          "tokens": 755,
+          "error": null,
+          "detail": null
+        },
+        {
+          "url": "https://supabase.com/contact-us",
+          "title": "Contact Us | Supabase",
+          "tokens": 444,
+          "error": null,
+          "detail": null
+        },
+        {
+          "url": "https://supabase.com/pricing",
+          "title": "Pricing & Fees | Supabase",
+          "tokens": 5020,
+          "error": null,
+          "detail": null
+        }
+      ],
+      "warnings": [],
+      "usage": {
+        "llm_requests": 5,
+        "input_tokens": 9321,
+        "output_tokens": 1114,
+        "estimated_cost_usd": 0.003867,
+        "search_requests": 3
+      },
+      "duration_seconds": 143.7
+    },
+    {
+      "domain": "vapi.ai",
+      "status": "success",
+      "company_name": "Vapi",
+      "company_overview": "Vapi provides a platform for building, testing, and deploying advanced voice AI agents. The platform offers orchestration, real-time monitoring, and enterprise-grade configurability for scalable voice applications.",
+      "target_audience": "Developers and enterprises that need to create and operate conversational voice AI agents at scale.",
+      "contact_points": [
+        {
+          "email": "support@vapi.ai",
+          "purpose": "support",
+          "source_url": "https://vapi.ai/privacy"
+        }
+      ],
+      "key_leadership": [
+        {
+          "name": "Jordan Dearsley",
+          "role": "Founder & CEO @ Vapi",
+          "linkedin_url": null,
+          "source": "search",
+          "linkedin_source": null
+        },
+        {
+          "name": "Nikhil Gupta",
+          "role": "Founder & CTO @ Vapi",
+          "linkedin_url": "https://www.linkedin.com/in/nikhilro",
+          "source": "search",
+          "linkedin_source": "search"
+        }
+      ],
+      "data_confidence_score": 0.86,
+      "confidence_breakdown": {
+        "overview": 0.25,
+        "target_audience": 0.15,
+        "contacts": 0.2,
+        "leadership": 0.2,
+        "linkedin": 0.06
+      },
+      "pages": [
+        {
+          "url": "https://vapi.ai/",
+          "title": "Vapi - Build Advanced Voice AI Agents",
+          "tokens": 987,
+          "error": null,
+          "detail": null
+        },
+        {
+          "url": "https://vapi.ai/sales",
+          "title": "Contact Sales - VAPI",
+          "tokens": 191,
+          "error": null,
+          "detail": null
+        },
+        {
+          "url": "https://vapi.ai/pricing",
+          "title": "Vapi - Build Advanced Voice AI Agents",
+          "tokens": 1497,
+          "error": null,
+          "detail": null
+        },
+        {
+          "url": "https://vapi.ai/team",
+          "title": "",
+          "tokens": 0,
+          "error": "not_found",
+          "detail": "HTTP 404"
+        },
+        {
+          "url": "https://vapi.ai/about",
+          "title": "",
+          "tokens": 0,
+          "error": "not_found",
+          "detail": "HTTP 404"
+        },
+        {
+          "url": "https://vapi.ai/contact",
+          "title": "",
+          "tokens": 0,
+          "error": "not_found",
+          "detail": "HTTP 404"
+        },
+        {
+          "url": "https://vapi.ai/privacy",
+          "title": "Privacy Policy | Vapi",
+          "tokens": 6230,
+          "error": null,
+          "detail": null
+        },
+        {
+          "url": "https://vapi.ai/company",
+          "title": "",
+          "tokens": 0,
+          "error": "not_found",
+          "detail": "HTTP 404"
+        }
+      ],
+      "warnings": [],
+      "usage": {
+        "llm_requests": 6,
+        "input_tokens": 6155,
+        "output_tokens": 761,
+        "estimated_cost_usd": 0.002571,
+        "search_requests": 3
+      },
+      "duration_seconds": 70.4
+    }
+  ]
+}
