@@ -7,8 +7,12 @@ from lead_agent.search import SearchHit, SearchUnavailable, TavilySearch, match_
 URL = "https://www.linkedin.com/in/"
 
 
+async def no_wait(seconds):
+    pass
+
+
 def tavily(handler):
-    return TavilySearch("key", httpx.AsyncClient(transport=httpx.MockTransport(handler)))
+    return TavilySearch("key", httpx.AsyncClient(transport=httpx.MockTransport(handler)), no_wait)
 
 
 async def test_search_parses_results_and_counts_usage():
@@ -21,7 +25,7 @@ async def test_search_parses_results_and_counts_usage():
     assert usage.search_requests == 1
 
 
-@pytest.mark.parametrize(("status", "calls"), [(401, 1), (432, 1), (500, 2)])
+@pytest.mark.parametrize(("status", "calls"), [(401, 1), (432, 1), (400, 6), (500, 6)])
 async def test_errors_become_search_unavailable(status, calls):
     seen = []
     search = tavily(lambda request: seen.append(1) or httpx.Response(status))
@@ -29,6 +33,14 @@ async def test_errors_become_search_unavailable(status, calls):
         with pytest.raises(SearchUnavailable):
             await search.search("q", Usage())
     assert len(seen) == calls
+
+
+@pytest.mark.parametrize("status", [400, 429, 503])
+async def test_one_temporary_error_does_not_lose_the_search(status):
+    answers = [httpx.Response(status, text="try later"), httpx.Response(200, json={"results": []})]
+    usage = Usage()
+    assert await tavily(lambda request: answers.pop(0)).search("q", usage) == []
+    assert usage.search_requests == 1
 
 
 @pytest.mark.parametrize("body", [b"not json", b"[]", b'{"results":[{"title":"no url"}]}', b'{"results":[null]}'])

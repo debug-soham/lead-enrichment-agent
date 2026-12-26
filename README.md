@@ -91,6 +91,7 @@ If the website could not be read at all, the total is cut to 60%.
 | 404 or missing page | Recorded; the crawl continues |
 | Timeout, server error, 429 | Retried once, then recorded |
 | Bot blocker or robots.txt rule | Respected and recorded; search results are used instead if available |
+| Temporary search error | Tried up to 3 times, then noted in `warnings`; the run continues |
 | Groq rate limit | Waits as long as Groq asks. At the daily limit, saves emails and pages without the model |
 | One site fails completely | Marked `failed`; the next domain still runs |
 

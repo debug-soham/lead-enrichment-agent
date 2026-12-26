@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
-from collections.abc import Iterable
+from collections.abc import Awaitable, Callable, Iterable
 from dataclasses import dataclass
 from typing import Any
 
@@ -16,6 +17,8 @@ from .models import Usage
 log = logging.getLogger(__name__)
 
 _ENDPOINT = "https://api.tavily.com/search"
+_MAX_ATTEMPTS = 3
+_PERMANENT = {401, 403, 432, 433}  # Bad key or used-up quota: every later call would fail too.
 
 
 class SearchUnavailable(Exception):
@@ -30,7 +33,13 @@ class SearchHit:
 
 
 class TavilySearch:
-    def __init__(self, api_key: str, client: httpx.AsyncClient | None = None) -> None:
+    def __init__(
+        self,
+        api_key: str,
+        client: httpx.AsyncClient | None = None,
+        sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
+    ) -> None:
+        self._sleep = sleep
         self._client = client or httpx.AsyncClient(timeout=20)
         self._headers = {"Authorization": f"Bearer {api_key}"}
         self._down_reason: str | None = None
@@ -44,20 +53,27 @@ class TavilySearch:
         body: dict[str, Any] = {"query": query, "max_results": limit, "search_depth": "basic"}
         if domains:
             body["include_domains"] = list(domains)
-        try:
-            response = await self._client.post(_ENDPOINT, json=body, headers=self._headers)
-            response.raise_for_status()
-            results = response.json()["results"]
-            hits = [SearchHit(str(r.get("title") or ""), str(r["url"]), str(r.get("content") or "")) for r in results]
-        except httpx.HTTPStatusError as error:
-            reason = f"Tavily returned HTTP {error.response.status_code}"
-            if error.response.status_code < 500:  # Bad key or used-up quota: every later call would fail too.
-                self._down_reason = reason
-            raise SearchUnavailable(reason) from error
-        except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError) as error:
-            raise SearchUnavailable(f"Tavily search failed ({type(error).__name__})") from error
-        usage.search_requests += 1
-        return hits
+        reason = ""
+        for attempt in range(1, _MAX_ATTEMPTS + 1):
+            try:
+                response = await self._client.post(_ENDPOINT, json=body, headers=self._headers)
+                if response.is_success:
+                    hits = [
+                        SearchHit(str(r.get("title") or ""), str(r["url"]), str(r.get("content") or ""))
+                        for r in response.json()["results"]
+                    ]
+                    usage.search_requests += 1
+                    return hits
+                reason = f"Tavily returned HTTP {response.status_code}: {response.text[:150]}"
+                if response.status_code in _PERMANENT:
+                    self._down_reason = reason
+                    break
+            except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError) as error:
+                reason = f"Tavily search failed ({type(error).__name__})"
+            if attempt < _MAX_ATTEMPTS:
+                log.info("  %s, trying again", reason)
+                await self._sleep(1.5 * attempt)
+        raise SearchUnavailable(reason)
 
 
 def match_linkedin(name: str, company: str, hits: Iterable[SearchHit]) -> str | None:
